@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Орієнтир-А — швидкий огляд</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Орієнтир-А</h1>
+      <p class="subtitle">Міні-ІАС: швидкий огляд обстановки (навчальні дані)</p>
+    </div>
+    <nav class="views" aria-label="Режим перегляду">
+      <a href="?view=executive" data-view="executive">Executive</a>
+      <a href="?view=analyst" data-view="analyst">Analyst</a>
+      <a href="?view=demo" data-view="demo">Demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Фільтри -->
+    <form id="filters" class="panel filters">
+      <label>Від <input type="date" name="from"></label>
+      <label>До <input type="date" name="to"></label>
+      <label>Сектор <select name="sector"><option value="">усі</option></select></label>
+      <label>Напрямок <select name="direction"><option value="">усі</option></select></label>
+      <label>Тип події <select name="event_type"><option value="">усі</option></select></label>
+      <label>Мін. інтенсивність <input type="number" name="min_intensity" min="1" max="50" placeholder="1–50"></label>
+      <div class="filter-actions">
+        <button type="submit">Застосувати</button>
+        <button type="button" id="reset" class="secondary">Скинути</button>
+      </div>
+    </form>
+
+    <p id="error" class="error" hidden></p>
+
+    <!-- KPI -->
+    <section class="kpis">
+      <div class="kpi"><span class="kpi-label">Подій</span><span class="kpi-value" id="kpi-total">—</span></div>
+      <div class="kpi"><span class="kpi-label">Сумарна інтенсивність</span><span class="kpi-value" id="kpi-sum">—</span></div>
+      <div class="kpi"><span class="kpi-label">Середня інтенсивність</span><span class="kpi-value" id="kpi-avg">—</span></div>
+      <div class="kpi"><span class="kpi-label">Топ-напрямок</span><span class="kpi-value small" id="kpi-top">—</span></div>
+    </section>
+
+    <!-- Інсайт (executive; в analyst теж, бо там «показати все») -->
+    <section class="panel insight" data-show="executive analyst">
+      <h2>Головне</h2>
+      <p id="insight-text">—</p>
+    </section>
+
+    <!-- Тренд -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Динаміка подій</h2>
+        <div class="segmented">
+          <button type="button" data-group="day" class="active">По днях</button>
+          <button type="button" data-group="week">По тижнях</button>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="trend-chart"></canvas></div>
+    </section>
+
+    <!-- Розподіли -->
+    <section class="grid-2" data-show="analyst demo">
+      <div class="panel">
+        <h2>За напрямками</h2>
+        <div class="chart-box"><canvas id="dir-chart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>За типами подій</h2>
+        <div class="chart-box"><canvas id="type-chart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Heatmap -->
+    <section class="panel" data-show="analyst demo">
+      <h2>Сектор × тиждень</h2>
+      <p class="hint">Кількість подій; чим темніша клітинка, тим більше подій. Тиждень позначено датою понеділка.</p>
+      <div class="table-scroll"><table id="heatmap" class="heatmap"></table></div>
+    </section>
+
+    <!-- Таблиця інцидентів -->
+    <section class="panel" data-show="analyst">
+      <h2>Інциденти</h2>
+      <div class="table-scroll">
+        <table class="incidents">
+          <thead>
+            <tr>
+              <th data-sort="occurred_at">Час</th>
+              <th data-sort="sector">Сектор</th>
+              <th data-sort="direction">Напрямок</th>
+              <th data-sort="event_type">Тип</th>
+              <th data-sort="intensity" class="num">Інтенсивність</th>
+              <th class="col-source">Джерело</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="incidents-body"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button type="button" id="prev" class="secondary">← Назад</button>
+        <span id="page-info">—</span>
+        <button type="button" id="next" class="secondary">Далі →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальне вікно деталей -->
+  <dialog id="details">
+    <h2>Деталі запису</h2>
+    <dl id="details-body"></dl>
+    <form method="dialog"><button>Закрити</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

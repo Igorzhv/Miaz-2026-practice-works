@@ -1,0 +1,23 @@
+{
+  "project": "4.10 — сегмент ціни будинку: MLP проти baseline",
+  "data_path": "../../data/kc_house_data.csv",
+  "target": {
+    "source_column": "price",
+    "classes": ["бюджетний", "середній", "преміум"],
+    "thresholds_from": "train tertiles (33.3% / 66.7%)"
+  },
+  "split": {"train": 0.70, "val": 0.15, "test": 0.15, "stratify": true, "seed": 1},
+  "features": ["bedrooms", "bathrooms", "sqft_living", "sqft_lot", "floors", "waterfront", "view",
+               "condition", "grade", "sqft_above", "sqft_basement", "yr_built", "renovated",
+               "lat", "long", "sqft_living15", "sqft_lot15"],
+  "seeds": [1, 2, 3],
+  "training": {"batch_size": 256, "max_epochs": 150, "lr": 0.001, "optimizer": "Adam", "loss": "CrossEntropy"},
+  "runs": {
+    "D1": {"hidden": [64, 64], "dropout": 0.0, "weight_decay": 0.0, "early_stopping": false, "log_features": false},
+    "D2": {"hidden": [64, 64], "dropout": 0.2, "weight_decay": 0.0001, "early_stopping": true, "log_features": false},
+    "D3": {"hidden": [64, 64], "dropout": 0.2, "weight_decay": 0.0001, "early_stopping": true, "log_features": true},
+    "D4": {"hidden": [128, 64, 32], "dropout": 0.2, "weight_decay": 0.0001, "early_stopping": true, "log_features": true}
+  },
+  "early_stopping_patience": 15,
+  "primary_metric": "macro_f1"
+}

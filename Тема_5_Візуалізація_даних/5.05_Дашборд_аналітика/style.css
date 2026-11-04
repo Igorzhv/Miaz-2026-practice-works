@@ -1,0 +1,125 @@
+:root {
+  --bg: #f3f4ef;
+  --panel: #ffffff;
+  --ink: #1f2a1f;
+  --muted: #5f6b5f;
+  --line: #d9ddd3;
+  --olive: #4b5d2a;
+  --olive-dark: #36441e;
+  --blue: #1f4e79;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Навігація */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--olive-dark);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo { font-weight: 700; letter-spacing: .3px; }
+.nav-menu { list-style: none; display: flex; flex-wrap: wrap; gap: 18px; margin: 0; padding: 0; }
+.nav-menu a { color: #fff; text-decoration: none; opacity: .85; }
+.nav-menu a:hover { opacity: 1; text-decoration: underline; }
+
+.header { background: var(--olive); color: #fff; padding: 22px 24px; }
+.header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+.header p { margin: 0; opacity: .9; }
+.badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,.2); font-size: .8rem; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+
+/* Панель фільтрів */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.toolbar label { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
+.toolbar select, #search {
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--ink);
+  min-width: 180px;
+}
+.toolbar button {
+  font: inherit;
+  padding: 7px 14px;
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--blue);
+  cursor: pointer;
+}
+.toolbar-hint { margin: 0; color: var(--muted); font-size: .8rem; flex-basis: 100%; }
+
+/* KPI */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--olive);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 2px;
+}
+.card-label { color: var(--muted); font-size: .85rem; }
+.card-value { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card-sub { color: var(--muted); font-size: .8rem; }
+
+/* Блоки графіків */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.graph-block {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.graph-block h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.chart-box { position: relative; height: 260px; }
+.hint { margin: -4px 0 10px; color: var(--muted); font-size: .85rem; }
+
+#map { height: 360px; border-radius: 8px; }
+
+/* Таблиця */
+.table-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.table-head h2 { margin: 0; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { color: var(--muted); cursor: pointer; user-select: none; }
+th.sorted::after { content: attr(data-arrow); margin-left: 4px; }
+tbody tr:hover { background: #f7f8f4; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.footer { text-align: center; color: var(--muted); padding: 20px; font-size: .85rem; }
+
+@media (max-width: 600px) {
+  .navbar, .header { padding-left: 16px; padding-right: 16px; }
+  .card-value { font-size: 1.6rem; }
+}

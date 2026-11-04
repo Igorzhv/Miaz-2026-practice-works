@@ -1,0 +1,10 @@
+підхід,seed,val_accuracy,trainable_params,seconds
+A. CNN з нуля,1,0.850,23938,69.105
+A. CNN з нуля,2,0.850,23938,71.722
+A. CNN з нуля,3,0.900,23938,71.796
+B. Feature extraction,1,0.950,1026,0.266
+B. Feature extraction,2,1.000,1026,0.222
+B. Feature extraction,3,1.000,1026,0.214
+C. Fine-tuning layer4,1,0.950,8394754,78.408
+C. Fine-tuning layer4,2,0.950,8394754,79.546
+C. Fine-tuning layer4,3,1.000,8394754,82.479

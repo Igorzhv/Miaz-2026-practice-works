@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дашборд військового аналітика</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Навчальний центр · ІАЗ</div>
+    <ul class="nav-menu">
+      <li><a href="#overview">Огляд</a></li>
+      <li><a href="#analytics">Аналітика</a></li>
+      <li><a href="#map-section">Карта</a></li>
+      <li><a href="#table-section">Особовий склад</a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1>Дашборд військового аналітика</h1>
+    <p>Особовий склад навчальних груп: чисельність, структура, підготовка, розташування.
+      <span class="badge">навчальні дані</span></p>
+  </header>
+
+  <main class="container">
+    <!-- Панель фільтра -->
+    <section class="toolbar">
+      <label>Група
+        <select id="group-filter"><option value="">Усі групи</option></select>
+      </label>
+      <label>Категорія
+        <select id="cat-filter"><option value="">Усі категорії</option></select>
+      </label>
+      <button type="button" id="reset">Скинути</button>
+      <p class="toolbar-hint">Клік по стовпчику графіка або маркеру на карті теж вибирає групу.</p>
+    </section>
+
+    <!-- KPI -->
+    <section id="overview" class="cards">
+      <div class="card"><span class="card-label">Особовий склад</span><span class="card-value" id="kpi-total">—</span><span class="card-sub" id="kpi-total-sub"></span></div>
+      <div class="card"><span class="card-label">Середній вік</span><span class="card-value" id="kpi-age">—</span><span class="card-sub">років</span></div>
+      <div class="card"><span class="card-label">Частка офіцерів</span><span class="card-value" id="kpi-off">—</span><span class="card-sub" id="kpi-off-sub"></span></div>
+      <div class="card"><span class="card-label">Середня оцінка підготовки</span><span class="card-value" id="kpi-score">—</span><span class="card-sub" id="kpi-score-sub"></span></div>
+    </section>
+
+    <!-- Графіки -->
+    <section id="analytics" class="grid">
+      <div class="graph-block">
+        <h2>Чисельність за групами</h2>
+        <div class="chart-box"><canvas id="chart-groups"></canvas></div>
+      </div>
+      <div class="graph-block">
+        <h2>Структура за категоріями</h2>
+        <div class="chart-box"><canvas id="chart-cats"></canvas></div>
+      </div>
+      <div class="graph-block">
+        <h2>Розподіл за віком</h2>
+        <div class="chart-box"><canvas id="chart-age"></canvas></div>
+      </div>
+      <div class="graph-block">
+        <h2>Оцінка підготовки за групами</h2>
+        <div class="chart-box"><canvas id="chart-score"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Карта -->
+    <section id="map-section" class="graph-block">
+      <h2>Розташування груп</h2>
+      <p class="hint">Розмір кола відповідає чисельності групи.</p>
+      <div id="map"></div>
+    </section>
+
+    <!-- Таблиця -->
+    <section id="table-section" class="graph-block">
+      <div class="table-head">
+        <h2>Особовий склад</h2>
+        <input type="search" id="search" placeholder="Пошук за ПІБ або посадою">
+      </div>
+      <div class="table-scroll">
+        <table id="student-table">
+          <thead>
+            <tr>
+              <th data-key="full_name">ПІБ</th>
+              <th data-key="birth_date">Дата народження</th>
+              <th data-key="rank_index">Звання</th>
+              <th data-key="position">Посада</th>
+              <th data-key="group_name">Група</th>
+              <th data-key="training_score" class="num">Оцінка</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="table-count"></p>
+    </section>
+  </main>
+
+  <footer class="footer">Практична робота 5.5 · Жвавий Ігор · 2026</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
