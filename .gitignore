@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# секрети та локальні налаштування
+.env
+
+# великі артефакти моделей
+*.pth
+*.h5
